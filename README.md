@@ -7,7 +7,7 @@
 **服务器与 OpenWrt / iStoreOS 保留同一条安装命令，在目标设备的 SSH 终端以 root 执行：**
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/slobys/SSL-Renewal/main/acme.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/meiao123/SSL-Renewal/main/acme.sh)
 ```
 
 系统识别与安装分流均在 `acme.sh` 内完成：Linux 服务器进入服务器菜单；OpenWrt / iStoreOS 请直接在软路由运行，自动进入本机菜单，无需云服务器代办。

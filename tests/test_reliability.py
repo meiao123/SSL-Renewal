@@ -224,7 +224,7 @@ class ServerReliabilityTests(unittest.TestCase):
         log = (self.f.base/'acme.log').read_text()
         self.assertIn('--reloadcmd systemctl reload nginx', log)
         self.assertIn('--ecc', log)
-        self.assertIn('--keylength ec-256', log)
+        self.assertIn('--keylength ec-384', log)
 
     def test_save_only_explicitly_clears_old_hook(self):
         self.issue('RELOAD_CMD=""')

@@ -12,7 +12,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / 'README.md').read_text()
 COMMAND = re.search(r'## 一键运行\n.*?```bash\n(.*?)\n```', README, re.S).group(1)
-URL = 'https://raw.githubusercontent.com/slobys/SSL-Renewal/main/acme.sh'
+URL = 'https://raw.githubusercontent.com/meiao123/SSL-Renewal/main/acme.sh'
 
 
 class UniversalInstallCommandTests(unittest.TestCase):
@@ -44,7 +44,7 @@ args = sys.argv[1:]
 assert '--insecure' not in args, args
 native = '#!/bin/sh\\now_main() { :; }\\nif [ "${1:-}" = self-test ]; then echo SSL-RENEWAL-OPENWRT-READY-v1; exit 0; fi\\nIFS= read -r choice\\nprintf "OPENWRT=%s\\\\n" "$choice"\\n'
 if os.environ.get('NATIVE_SYNTAX_BAD') == '1': native += 'if then\\n'
-if args == ['-fsSL', 'https://raw.githubusercontent.com/slobys/SSL-Renewal/main/acme.sh']:
+if args == ['-fsSL', 'https://raw.githubusercontent.com/meiao123/SSL-Renewal/main/acme.sh']:
     pathlib.Path(os.environ['TOOL_LOG']).write_text('curl')
     sys.stdout.buffer.write(pathlib.Path(os.environ['PAYLOAD']).read_bytes())
 elif '-o' in args and any(u.endswith('/SHA256SUMS') for u in args):

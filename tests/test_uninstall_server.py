@@ -101,6 +101,12 @@ else:
         self.assertEqual('project config', (backup / '.ssl-renewal/dynamic-ip-v4.conf').read_text())
         self.assertEqual(self.other, self.cron.read_text())
 
+    def test_legacy_acme_wrapper_is_still_owned(self):
+        wrapper = self.home / 'acme.sh'
+        wrapper.write_text('https://raw.githubusercontent.com/slobys/SSL-Renewal/main/acme.sh\n')
+        self.manager.execute(False, output=lambda _: None)
+        self.assertFalse(wrapper.exists())
+
     def test_unrelated_cron_mentions_and_commands_are_retained(self):
         lookalikes = [
             '* * * * * echo ' + str(self.base / 'dynamic_ip_cert.sh') + '\n',

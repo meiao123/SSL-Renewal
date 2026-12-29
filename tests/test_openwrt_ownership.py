@@ -65,6 +65,10 @@ class OpenWrtOwnershipTests(unittest.TestCase):
     def test_minimal_busybox_ash_and_applets_without_stat(self):
         if not self.busybox:
             self.skipTest('BusyBox is not installed on this test runner')
+        applets = subprocess.run([self.busybox, '--list'], stdout=subprocess.PIPE,
+                                 stderr=subprocess.PIPE, universal_newlines=True, check=True).stdout.splitlines()
+        if 'stat' in applets:
+            self.skipTest('this BusyBox build includes the stat applet')
         for path in self.bin.iterdir():
             path.unlink()
             path.symlink_to(self.busybox)

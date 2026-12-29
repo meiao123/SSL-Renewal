@@ -626,7 +626,7 @@ ow_check_body() {
         else set -- --alpn --tlsport "$LOCAL_PORT"; fi
         if [ "$FAMILY" = 4 ]; then set -- "$@" --listen-v4; else set -- "$@" --listen-v6; fi
         rc=0
-        ow_acme --issue -d "$TARGET" --cert-profile shortlived --days 3 --keylength ec-256 \
+        ow_acme --issue -d "$TARGET" --cert-profile shortlived --days 3 --keylength ec-384 \
             --local-address "$LOCAL_ADDRESS" "$@" || rc=$?
         ow_cleanup
         case "$rc" in 0|2) ;; *) ow_die "签发失败（$rc），请检查公网端口/NAT/运营商限制。";; esac

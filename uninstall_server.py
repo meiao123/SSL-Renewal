@@ -35,7 +35,7 @@ class ServerUninstaller:
         self.busy = self.base / 'server.uninstalling'
         self.disabled = self.base / 'server.uninstalled'
         self.scripts = {
-            self.root / 'acme.sh': 'slobys/SSL-Renewal',
+            self.root / 'acme.sh': 'SSL-Renewal/main/acme.sh',
             self.root / 'acme_3.0.sh': 'SSL证书管理菜单',
             self.root / 'dynamic_ip_cert.sh': 'dynamic-ip-v',
             self.root / 'remote_ip_ssl.sh': 'remote-ip-ssl',

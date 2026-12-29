@@ -81,8 +81,8 @@ finish_publish() {
 
 if [ -f /etc/openwrt_release ]; then
     echo '检测到 OpenWrt / iStoreOS：进入软路由本机模式，无需 Python、Git 或云服务器。'
-    fetch_script https://raw.githubusercontent.com/slobys/SSL-Renewal/main/SHA256SUMS "$DOWNLOAD_DIR/SHA256SUMS"
-    fetch_script https://raw.githubusercontent.com/slobys/SSL-Renewal/main/openwrt_ip_ssl.sh "$DOWNLOAD_DIR/openwrt_ip_ssl.sh"
+    fetch_script https://raw.githubusercontent.com/meiao123/SSL-Renewal/main/SHA256SUMS "$DOWNLOAD_DIR/SHA256SUMS"
+    fetch_script https://raw.githubusercontent.com/meiao123/SSL-Renewal/main/openwrt_ip_ssl.sh "$DOWNLOAD_DIR/openwrt_ip_ssl.sh"
     check_download openwrt_ip_ssl.sh "$DOWNLOAD_DIR/openwrt_ip_ssl.sh" "$DOWNLOAD_DIR/SHA256SUMS"
     prepare_publish
     TARGET_DIR=/root/.ssl-renewal/openwrt
@@ -112,7 +112,7 @@ if ! command -v git >/dev/null 2>&1; then
 fi
 
 [ ! -e /root/.ssl-renewal/server.uninstalling ] || { echo '卸载操作尚未结束，暂不重装。'; exit 1; }
-git clone --depth 1 --branch main https://github.com/slobys/SSL-Renewal.git "$DOWNLOAD_DIR/repo"
+git clone --depth 1 --branch main https://github.com/meiao123/SSL-Renewal.git "$DOWNLOAD_DIR/repo"
 for file in acme.sh acme_3.0.sh dynamic_ip_cert.sh remote_ip_ssl.sh openwrt_ip_ssl.sh uninstall_server.py; do
     check_download "$file" "$DOWNLOAD_DIR/repo/$file" "$DOWNLOAD_DIR/repo/SHA256SUMS"
 done

@@ -305,7 +305,9 @@ main
         result = self.shell(body, '2\n\ntest@example.com\n\ny\n\n\n')
         self.assertIn('RESULT=' + V4 + '|4|standalone', result.stdout)
         self.assertIn('FIREWALL_CHOICE=3', result.stdout)
-        self.assertIn('--cert-profile shortlived --days 3', (self.base / 'acme.log').read_text())
+        log = (self.base / 'acme.log').read_text()
+        self.assertIn('--cert-profile shortlived --days 3', log)
+        self.assertIn('--keylength ec-384', log)
 
     def test_full_fixed_ip_menu_cancel_before_issuance(self):
         body = '''
